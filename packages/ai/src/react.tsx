@@ -1323,7 +1323,7 @@ function AgentToolActivity({ parts, labels, toolLabels }: { parts: AgentToolPart
 }
 
 function ChatImage({ src, alt, title }: Pick<React.ComponentProps<'img'>, 'src' | 'alt' | 'title'>) {
-  if (!src) return alt || null
+  if (typeof src !== 'string' || !src) return alt || null
   // Browsers remove ASCII tabs and newlines and treat leading backslashes as slashes.
   const url = src.replace(/[\t\n\r]/g, '').trim()
   if (!/^(?:[a-z][a-z0-9+.-]*:|[\/\\]{2})/i.test(url)) return <img src={url} alt={alt} title={title} />
