@@ -2,108 +2,6 @@
   "version": 1,
   "runs": [
     {
-      "at": "2026-10-25T22:56:37.748Z",
-      "sha": "131a83f632b0b230ea1894441124e4b403fb4d35",
-      "pr": null,
-      "actor": "braedonsaunders",
-      "files": 1132,
-      "functions": 4038,
-      "loc": 200285,
-      "languages": 13,
-      "topLanguages": [
-        {
-          "ext": "ts",
-          "pct": 48,
-          "lines": 95333
-        },
-        {
-          "ext": "tsx",
-          "pct": 34,
-          "lines": 68146
-        },
-        {
-          "ext": "yaml",
-          "pct": 7,
-          "lines": 14745
-        },
-        {
-          "ext": "json",
-          "pct": 5,
-          "lines": 10943
-        },
-        {
-          "ext": "md",
-          "pct": 3,
-          "lines": 6609
-        }
-      ],
-      "dead": 151,
-      "deadPct": 3.7,
-      "circular": 1,
-      "godObjects": 1,
-      "avgCoupling": 3.8,
-      "securityIssues": 86,
-      "patterns": 8,
-      "duplicates": 24,
-      "layerViolations": 368,
-      "connections": 4323,
-      "avgFnLines": 15,
-      "longestFn": 16,
-      "testFiles": 168,
-      "testRatio": 14.8,
-      "topFolders": [
-        {
-          "name": "packages",
-          "count": 1001
-        },
-        {
-          "name": "apps",
-          "count": 101
-        },
-        {
-          "name": "scripts",
-          "count": 16
-        },
-        {
-          "name": "root",
-          "count": 8
-        },
-        {
-          "name": "docs",
-          "count": 4
-        }
-      ],
-      "folders": 5,
-      "grade": "D",
-      "score": 67,
-      "topBlast": {
-        "path": "packages/viewspec/src/builder.ts",
-        "direct": 181,
-        "transitive": 675,
-        "total": 856
-      },
-      "fragility": [
-        {
-          "path": "packages/viewspec/src/builder.ts",
-          "direct": 181,
-          "transitive": 675,
-          "total": 856
-        },
-        {
-          "path": "packages/apps/src/memory.ts",
-          "direct": 140,
-          "transitive": 673,
-          "total": 813
-        },
-        {
-          "path": "packages/desk/src/host.ts",
-          "direct": 112,
-          "transitive": 561,
-          "total": 673
-        }
-      ]
-    },
-    {
       "at": "2026-10-27T23:52:24.673Z",
       "sha": "04328d4b026f106f34b2e42c1e4798902f2fd1d6",
       "pr": null,
@@ -2962,6 +2860,108 @@
     {
       "at": "2026-12-10T01:17:05.337Z",
       "sha": "75d1d7935154a201a48af967da9b841d5f215e17",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 1180,
+      "functions": 4393,
+      "loc": 212132,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 47,
+          "lines": 100280
+        },
+        {
+          "ext": "tsx",
+          "pct": 32,
+          "lines": 68396
+        },
+        {
+          "ext": "yaml",
+          "pct": 7,
+          "lines": 14761
+        },
+        {
+          "ext": "json",
+          "pct": 6,
+          "lines": 13012
+        },
+        {
+          "ext": "md",
+          "pct": 3,
+          "lines": 7409
+        }
+      ],
+      "dead": 158,
+      "deadPct": 3.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 4.4,
+      "securityIssues": 95,
+      "patterns": 8,
+      "duplicates": 27,
+      "layerViolations": 487,
+      "connections": 5211,
+      "avgFnLines": 15.1,
+      "longestFn": 16,
+      "testFiles": 181,
+      "testRatio": 15.3,
+      "topFolders": [
+        {
+          "name": "packages",
+          "count": 1046
+        },
+        {
+          "name": "apps",
+          "count": 103
+        },
+        {
+          "name": "scripts",
+          "count": 16
+        },
+        {
+          "name": "root",
+          "count": 8
+        },
+        {
+          "name": "docs",
+          "count": 4
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 66,
+      "topBlast": {
+        "path": "packages/desk/vz/Sources/appkit-desk-vz/Control.swift",
+        "direct": 565,
+        "transitive": 890,
+        "total": 1455
+      },
+      "fragility": [
+        {
+          "path": "packages/desk/vz/Sources/appkit-desk-vz/Control.swift",
+          "direct": 565,
+          "transitive": 890,
+          "total": 1455
+        },
+        {
+          "path": "packages/viewspec/src/builder.ts",
+          "direct": 190,
+          "transitive": 846,
+          "total": 1036
+        },
+        {
+          "path": "packages/apps/src/memory.ts",
+          "direct": 146,
+          "transitive": 885,
+          "total": 1031
+        }
+      ]
+    },
+    {
+      "at": "2026-12-10T01:20:33.981Z",
+      "sha": "10d18aab1baa6062d0d9b22c804b141a21a7658a",
       "pr": null,
       "actor": "braedonsaunders",
       "files": 1180,
