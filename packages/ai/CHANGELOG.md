@@ -1,5 +1,11 @@
 # @braedonsaunders/appkit-ai
 
+## 3.0.1
+
+### Patch Changes
+
+- Render remote images in chat Markdown as links. Relative images still display inline.
+
 ## 3.0.0
 
 ### Patch Changes
