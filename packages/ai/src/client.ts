@@ -34,6 +34,7 @@ export type AiProvider =
   | 'openai'
   | 'google'
   | 'openrouter'
+  | 'aimlapi'
   | 'groq'
   | 'xai'
   | 'deepseek'
@@ -88,6 +89,8 @@ export type ProviderSpec = {
   keyHint: string
   /** Optional note about the model-id format for this provider. */
   modelHint?: string
+  /** Required catalog entry type when a provider lists multiple APIs. */
+  modelType?: string
   /**
    * True when this provider's API accepts IMAGE content inside a tool result
    * (Anthropic does; OpenAI's and Google's function/tool results are text/JSON
@@ -147,6 +150,18 @@ export const AI_PROVIDER_SPECS: ProviderSpec[] = [
     modelHint: 'Use vendor/model slugs, e.g. anthropic/claude-3.5-sonnet or openai/gpt-4o.',
     // OpenRouter proxies many vendors over an OpenAI-compatible surface; image
     // tool-results aren't reliably supported, so keep vision tools off here.
+    visionToolResults: false,
+  },
+  {
+    value: 'aimlapi',
+    label: 'AI/ML API',
+    kind: 'openai-compatible',
+    baseUrl: 'https://api.aimlapi.com/v1',
+    requiresBaseUrl: false,
+    fast: 'openai/gpt-5-mini-2025-08-07',
+    smart: 'openai/gpt-5-2025-08-07',
+    keyHint: 'API key',
+    modelType: 'openai/chat-completions',
     visionToolResults: false,
   },
   {

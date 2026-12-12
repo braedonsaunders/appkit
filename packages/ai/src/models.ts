@@ -112,8 +112,9 @@ export async function listModels(config: AiConfig): Promise<ModelListItem[]> {
       })
       const root = json as Record<string, unknown>
       const data = asArray(root?.data).length ? asArray(root?.data) : asArray(root?.models)
+      const models = spec.modelType ? data.filter((m) => m?.type === spec.modelType) : data
       return dedupeSort(
-        data.map((m) => {
+        models.map((m) => {
           const id = str(m.id || m.name)
           const name = str(m.name)
           return { id, label: name && name !== id ? name : undefined }
