@@ -342,6 +342,13 @@ export function createStorage(config: StorageConfig): Storage {
     return value.$metadata?.httpStatusCode === 404 || ['NoSuchBucketPolicy', 'NoSuchLifecycleConfiguration', 'NoSuchPolicy', 'NotFound'].includes(value.name ?? value.code ?? value.Code ?? '')
   }
 
+  // Some S3 servers (Versity S3 Gateway, for example) have no lifecycle API. Their operator has to remove
+  // objects tagged pending or transient, and unfinished multipart uploads, after a day.
+  function notImplemented(error: unknown): boolean {
+    const value = error as { name?: string; code?: string; Code?: string; $metadata?: { httpStatusCode?: number } }
+    return value.$metadata?.httpStatusCode === 501 || (value.name ?? value.code ?? value.Code) === 'NotImplemented'
+  }
+
   async function ensureReady(): Promise<void> {
     try { await client.send(new HeadBucketCommand({ Bucket })) }
     catch (error) {
@@ -356,10 +363,13 @@ export function createStorage(config: StorageConfig): Storage {
       try { await client.send(new DeleteBucketPolicyCommand({ Bucket })) }
       catch (error) { if (!missingPolicy(error)) throw error }
     }
-    let existing: LifecycleRule[] = []
+    let existing: LifecycleRule[] | null = []
     try { existing = (await client.send(new GetBucketLifecycleConfigurationCommand({ Bucket }))).Rules ?? [] }
-    catch (error) { if (!missingPolicy(error)) throw error }
-    await client.send(new PutBucketLifecycleConfigurationCommand({ Bucket, LifecycleConfiguration: { Rules: withManagedStorageLifecycleRules(existing, stateTagKey) } }))
+    catch (error) {
+      if (notImplemented(error)) existing = null
+      else if (!missingPolicy(error)) throw error
+    }
+    if (existing) await client.send(new PutBucketLifecycleConfigurationCommand({ Bucket, LifecycleConfiguration: { Rules: withManagedStorageLifecycleRules(existing, stateTagKey) } }))
 
     const probeKey = `_privacy-probe/${randomUUID()}`
     await put({ key: probeKey, body: new Uint8Array([1]), contentType: 'application/octet-stream' })

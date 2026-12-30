@@ -95,6 +95,31 @@ test('private-bucket readiness is explicit, idempotent, and verifies anonymous r
   ])
 })
 
+test('readiness leaves expiry to the storage server when it has no lifecycle API', { timeout: 2_000 }, async () => {
+  const commands: string[] = []
+  const client = {
+    async send(command: object) {
+      commands.push(command.constructor.name)
+      if (command.constructor.name === 'GetBucketLifecycleConfigurationCommand') {
+        throw Object.assign(new Error('NotImplemented'), { name: 'NotImplemented', $metadata: { httpStatusCode: 501 } })
+      }
+      return {}
+    },
+  } as unknown as S3Client
+  const server = createServer((_request, response) => { response.writeHead(403); response.end() })
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+  const address = server.address()
+  assert.ok(address && typeof address === 'object')
+  try {
+    await createStorage({ endpoint: `http://127.0.0.1:${address.port}`, bucket: 'private', accessKeyId: 'key', secretAccessKey: 'secret', client }).ensureReady()
+  } finally {
+    server.closeAllConnections()
+    await new Promise<void>((resolve) => server.close(() => resolve()))
+  }
+  assert.ok(!commands.includes('PutBucketLifecycleConfigurationCommand'))
+  assert.deepEqual(commands.slice(-2), ['PutObjectCommand', 'DeleteObjectCommand'])
+})
+
 test('stream uploads multipart parts in bounded chunks and commits in order', async () => {
   const seen: Array<{ name: string; input: Record<string, unknown> }> = []
   const client = { async send(command: { input: Record<string, unknown> }) {
