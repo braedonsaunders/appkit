@@ -1,5 +1,11 @@
 # @braedonsaunders/appkit-storage
 
+## 3.1.1
+
+### Patch Changes
+
+- baa7aa8: Storage readiness works with S3 servers that have no bucket lifecycle API. Expiry of pending and transient objects is then up to the storage operator.
+
 ## 3.1.0
 
 ### Minor Changes
