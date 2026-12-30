@@ -1,5 +1,11 @@
 # @braedonsaunders/appkit-ai
 
+## 3.1.0
+
+### Minor Changes
+
+- 89e6a53: Add the AI/ML API provider preset. Providers can declare a model type to filter their model list.
+
 ## 3.0.1
 
 ### Patch Changes
